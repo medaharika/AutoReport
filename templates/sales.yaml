@@ -1,0 +1,35 @@
+name: Sales Report
+title: Sales Performance Report
+analysis:
+  statistics: true
+  group_by: [region]
+  metrics: [sales, quantity]
+  correlations: true
+  trends:
+    date_column: date
+    value_column: sales
+    moving_average_window: 7
+  anomalies:
+    methods: [zscore, iqr]
+    threshold: 3.0
+charts:
+  - type: line
+    x: date
+    y: sales
+    title: Sales Trend
+  - type: bar
+    x: region
+    y: sales
+    title: Sales by Region
+  - type: histogram
+    x: sales
+    title: Sales Distribution
+  - type: scatter
+    x: quantity
+    y: sales
+    title: Quantity vs Sales
+  - type: heatmap
+    title: Correlation Heatmap
+output:
+  html: true
+  pdf: true

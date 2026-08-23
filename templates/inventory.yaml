@@ -1,0 +1,35 @@
+name: Inventory Report
+title: Inventory & Stock Analytics Report
+analysis:
+  statistics: true
+  group_by: [category]
+  metrics: [stock, units_sold]
+  correlations: true
+  trends:
+    date_column: date
+    value_column: units_sold
+    moving_average_window: 7
+  anomalies:
+    methods: [zscore, iqr]
+    threshold: 3.0
+charts:
+  - type: line
+    x: date
+    y: units_sold
+    title: Units Sold Trend
+  - type: bar
+    x: category
+    y: stock
+    title: Stock by Category
+  - type: histogram
+    x: stock
+    title: Stock Distribution
+  - type: scatter
+    x: stock
+    y: units_sold
+    title: Stock vs Units Sold
+  - type: heatmap
+    title: Inventory Correlations
+output:
+  html: true
+  pdf: true

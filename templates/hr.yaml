@@ -1,0 +1,35 @@
+name: HR Report
+title: Human Resources Analytics Report
+analysis:
+  statistics: true
+  group_by: [department]
+  metrics: [salary, performance_score]
+  correlations: true
+  trends:
+    date_column: joining_date
+    value_column: performance_score
+    moving_average_window: 5
+  anomalies:
+    methods: [zscore, iqr]
+    threshold: 3.0
+charts:
+  - type: bar
+    x: department
+    y: salary
+    title: Salary by Department
+  - type: histogram
+    x: performance_score
+    title: Performance Score Distribution
+  - type: pie
+    x: attrition
+    y: salary
+    title: Salary by Attrition
+  - type: scatter
+    x: salary
+    y: performance_score
+    title: Salary vs Performance
+  - type: heatmap
+    title: HR Correlations
+output:
+  html: true
+  pdf: true
